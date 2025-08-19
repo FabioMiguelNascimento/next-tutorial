@@ -1,8 +1,9 @@
-import { getUsers, User } from "@/services/users";
+import { getAllUsers } from "@/services/users";
+import { User } from "@/types/user/user.type";
 import Link from "next/link";
 
 export default async function Users() {
-  const users = await getUsers();
+  const users = await getAllUsers();
 
   const renderUsers = () => {
     if (!users) return <h2>Sem usuarios</h2>;

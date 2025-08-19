@@ -1,58 +1,40 @@
-export interface User  {
-  id: number;
-  name: string;
-  username: string;
-  email: string;
-  address: {
-    street: string;
-    suite: string;
-    city: string
-    zipcode: string
-    geo: object
-  }
-  phone: string
-  website: string;
-  company: {
-    name: string;
-    catchPhrase: string;
-    bs: string
+import { User } from "@/types/user/user.type";
+
+const BASE_URL = process.env.NEXT_API_URL
+console.log(BASE_URL)
+
+export const getAllUsers = async (): Promise<User[] | undefined> => {
+  try {
+    const response = await fetch(`${BASE_URL}user`)
+
+    if(!response.ok) {
+      throw new Error("Error getting users");
+    }
+    
+    const data = await response.json()
+
+    console.log('Data', data.data);
+
+    return data.data
+  } catch (err) {
+    console.error('Error getting the users', err)
   }
 }
 
-export const getUsers = async (): Promise<User[] | undefined> => {
-  try {
-    const response = await fetch("https://jsonplaceholder.typicode.com/users", {
-      next: { revalidate: 3600 }
-    });
-
-    if (!response.ok) {
-      throw new Error("Error ao pegar dados");
-    }
-
-    const data = await response.json();
-
-    return data;
-  } catch (error) {
-    console.error(error);
-    return undefined;
-  }
-};
-
 export const getUser = async (id: string): Promise<User | undefined> => {
   try {
-    const response = await fetch(`https://jsonplaceholder.typicode.com/users/${id}`, {
-      next: { revalidate: 3600 }
-    })
+    const response = await fetch(`${BASE_URL}user/${id}`)
 
-    if (!response.ok) {
-      throw new Error("Error ao pegar dado")
+    if(!response.ok) {
+      throw new Error("Error getting users");
     }
-
+    
     const data = await response.json()
 
-    return data
-  } catch (error) {
-    console.error(error)
-    return undefined
+    console.log('Data', data.data);
+
+    return data.data
+  } catch (err) {
+    console.error('Error getting the users', err)
   }
 }
